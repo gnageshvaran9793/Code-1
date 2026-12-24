@@ -59,3 +59,13 @@ FROM agg.vw_sales_360
 WHERE Record_Type = 'PLAN' AND Sub_Segment_Search = 'TISCONRETAIL'
 GROUP BY Financial_Year_Period, FY
 ORDER BY Financial_Year_Period;
+
+
+
+SELECT Financial_Year_Period, FY,
+       SUM(Actual_Volume_KT) AS actual_kt, SUM(ABP_Volume_KT) AS abp_kt,
+       SUM(Estimate_Volume_KT) AS estimate_kt, SUM(OSP_Volume_KT) AS osp_kt
+FROM agg.vw_sales_360
+WHERE Record_Type = 'PLAN'
+GROUP BY Financial_Year_Period, FY
+ORDER BY Financial_Year_Period;
