@@ -47,3 +47,15 @@ SELECT COUNT(*) AS invoice_rows,
        CAST(100.0 * SUM(CASE WHEN customer_code IS NOT NULL THEN 1 ELSE 0 END) / NULLIF(COUNT(*), 0) AS DECIMAL(5,1)) AS pct_matched
 FROM agg.vw_sales_360
 WHERE Record_Type = 'INVOICE';
+
+
+
+SELECT Financial_Year_Period, FY,
+       SUM(Actual_Volume_KT)   AS actual_kt,
+       SUM(ABP_Volume_KT)      AS abp_kt,
+       SUM(Estimate_Volume_KT) AS estimate_kt,
+       SUM(OSP_Volume_KT)      AS osp_kt
+FROM agg.vw_sales_360
+WHERE Record_Type = 'PLAN' AND Sub_Segment_Search = 'TISCONRETAIL'
+GROUP BY Financial_Year_Period, FY
+ORDER BY Financial_Year_Period;
